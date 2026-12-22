@@ -21,7 +21,8 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        node-version: [18, 20, 22, 24, 26]
+        # mocha 12 requires Node >= 20.19 (require(esm)); Node 18 cannot run the test suite.
+        node-version: [20, 22, 24, 26]
 
     steps:
       - uses: actions/checkout@v7
