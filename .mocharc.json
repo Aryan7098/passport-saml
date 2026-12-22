@@ -4,7 +4,7 @@
   "package": "./package.json",
   "recursive": true,
   "reporter": "spec",
-  "require": ["choma", "ts-node/register"],
+  "require": ["ts-node/register"],
   "spec": "test/**/*.spec.ts",
   "watch-files": "test/**/*.spec.ts"
 }
