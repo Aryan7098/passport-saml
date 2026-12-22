@@ -2,7 +2,7 @@
 import * as express from "express";
 import { Strategy } from "passport-strategy";
 import * as sinon from "sinon";
-import { expect } from "chai";
+import { expect } from "./chai";
 import { MultiSamlStrategy, AbstractStrategy } from "../src";
 import { InMemoryCacheProvider, SAML, ValidateInResponseTo } from "@node-saml/node-saml";
 import {
