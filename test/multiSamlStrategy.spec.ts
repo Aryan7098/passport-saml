@@ -53,23 +53,21 @@ describe("MultiSamlStrategy()", function () {
 
     it("calls super with request and auth options", function (done) {
       const superAuthenticateStub = this.superAuthenticateStub;
-      function getSamlOptions(req: express.Request, fn: StrategyOptionsCallback) {
-        try {
-          fn(null, {
-            idpCert: FAKE_CERT,
-            issuer: "onesaml_login",
-            callbackUrl: "https://www.example.com",
-          });
-          sinon.assert.calledOnce(superAuthenticateStub);
-          done();
-        } catch (err2) {
-          done(err2);
-        }
-      }
-
       const strategy = new MultiSamlStrategy(
         {
-          getSamlOptions,
+          getSamlOptions: function (req: express.Request, fn: StrategyOptionsCallback) {
+            try {
+              fn(null, {
+                idpCert: FAKE_CERT,
+                issuer: "onesaml_login",
+                callbackUrl: "https://www.example.com",
+              });
+              sinon.assert.calledOnce(superAuthenticateStub);
+              done();
+            } catch (err2) {
+              done(err2);
+            }
+          },
         },
         noop,
         noop,
